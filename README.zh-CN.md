@@ -4,6 +4,19 @@
 
 非官方的 MetaTrader 5 WebTerminal Go 客户端。通过 WebSocket 连接，无需桌面终端或券商 DLL。不同券商的兼容性可能不同。本项目独立于 MetaQuotes。
 
+## 如何选择 SDK
+
+如果你的 Go 项目通过 WebTerminal 接入 MT5，可以直接使用本项目 **mt5api-go**。如果你需要**更低的延迟和更稳定的连接**，推荐使用 [**MT SDK**](https://github.com/Caedrin/mt5-sdk)。它通过 TCP 原生协议直连 MT4 和 MT5 服务器。建议在实际部署环境中连接同一券商节点，对比延迟和断线频率。
+
+| 对比项 | mt5api-go（本项目） | [MT SDK](https://github.com/Caedrin/mt5-sdk) |
+| --- | --- | --- |
+| 连接方式 | MT5 WebTerminal，使用 WebSocket | MT4 和 MT5 原生协议，使用 TCP |
+| 集成方式 | 纯 Go 模块 | Linux 或 Windows 动态库，提供 C ABI |
+| 支持语言 | Go | Go、Python、C#、Rust、C++、Node.js、Java |
+| 交易功能 | Apache-2.0 开源版包含市价开仓和平仓 | 试用版只读，交易功能需商业授权 |
+
+两个 SDK 均可独立使用，无需安装桌面终端。原生 SDK 的下载和接入步骤见 [MT SDK 中文文档](https://github.com/Caedrin/mt5-sdk/blob/main/README_ZH.md)，可在 [mtsdk.dev](https://mtsdk.dev) 申请 API 密钥。
+
 ## 从模拟账户开始
 
 使用 Go 1.22 或更高版本，在自己的 Go 项目中安装依赖。
